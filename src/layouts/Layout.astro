@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "A real-time interactive 3D global data dashboard visualization." } = Astro.props;
+const siteUrl = Astro.site ? Astro.site.href : 'https://global-data-dashboard.netlify.app';
+const ogImage = new URL('og.svg', siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en" class="bg-gray-950 text-cyan-50 antialiased">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<title>{title}</title>
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={siteUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={siteUrl} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={ogImage} />
+	</head>
+	<body class="min-h-screen w-screen overflow-hidden bg-gray-950 text-gray-100 selection:bg-cyan-500/30">
+		<slot />
+	</body>
+</html>

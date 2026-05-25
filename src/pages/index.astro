@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Globe from '../components/Globe.svelte';
+import HudOverlay from '../components/HudOverlay.svelte';
+---
+
+<Layout title="Interactive Global Data Dashboard" description="A real-time 3D dashboard visualizing global telemetry and data flows.">
+	<main class="relative h-[100dvh] w-screen overflow-hidden bg-[#030712]">
+		<!-- 3D Client Island: Loads Three.js scene and rendering loop -->
+		<Globe client:only="svelte" />
+		
+		<!-- Svelte HUD Island: Fast, virtual-DOM-free UI overlays -->
+		<HudOverlay client:only="svelte" />
+	</main>
+</Layout>

@@ -1,0 +1,24 @@
+{
+  "name": "astro-global-data-dashboard",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/svelte": "^8.1.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/three": "^0.184.1",
+    "astro": "^6.3.7",
+    "svelte": "^5.55.9",
+    "tailwindcss": "^4.3.0",
+    "three": "^0.184.0"
+  }
+}
